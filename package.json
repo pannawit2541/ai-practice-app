@@ -1,0 +1,21 @@
+{
+  "name": "ai-practice-app",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "git@github.com:pannawit2541/ai-practice-app.git",
+  "author": "Pannawit Panwong <pannawit.code@gmail.com>",
+  "license": "MIT",
+  "private": true,
+  "workspaces": [
+    "app",
+    "api"
+  ],
+  "scripts": {
+    "dev": "concurrently \"yarn workspace app dev\" \"cd api && yarn dev\"",
+    "dev:app": "yarn workspace app dev",
+    "dev:api": "cd api && fastapi run main:app --reload --port 3001"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
